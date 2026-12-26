@@ -41,11 +41,15 @@ npm run fetch-samples   # downloads the Salamander subset into public/samples/sa
 - **Patch:** the source has 34 measures. It omits the dominant-pedal measure G2–D3–G3–C4–F4, which is m. 26 in the Bach-Gesellschaft edition (35 measures, without the spurious "Schwencke" measure). `scripts/prepare-score.mjs` inserts it by cloning m. 25 (E3→D3, E4→F4) and renumbering mm. 26–34 to 27–35. The patch is also recorded in the file's `<miscellaneous>` metadata. The missing measure was identified by comparing each measure's pitch content with the standard text. The patched file has **not** yet been checked note by note against a scan of the Bach-Gesellschaft edition (IMSLP).
 - The tempo marks (*Adagio* ♩=72; 66/48/30 near the end) are the MuseScore editor's additions, not Bach's.
 
+- **Clair de lune** (`public/score/clair-de-lune.musicxml`): Noctave edition, CC0 1.0, encoded from the Mutopia Project edition by Keith OHara (after E. Fromont, 1905). Composition by Claude Debussy (1862–1918), public domain. Unmodified. It has no curated harmony yet, so the harmony views are off for it.
+
 ### Audio
 
 [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, **CC-BY 3.0**. 17 unmodified samples (C2–C6, every minor third) come from the Tone.js audio repository. See `public/samples/salamander/LICENSE.txt`.
 
 ### Images
+
+`public/images/composers/debussy.png`: watercolor-style portrait of Debussy supplied by the project owner; its origin and license are not recorded.
 
 `public/images/composers/bach.png`: portrait of J. S. Bach after Elias Gottlob Haussmann (1746), public domain.
 

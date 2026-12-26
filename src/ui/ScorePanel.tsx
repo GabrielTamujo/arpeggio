@@ -60,7 +60,7 @@ export function ScorePanel({ xml, score, clock, onSeekMeasure, onLoopClick }: Pr
         const svgHeight = host.querySelector('svg')?.getBoundingClientRect().height ?? 0;
         const available = (scrollRef.current?.clientHeight ?? 0) - 16;
         if (svgHeight > 0 && available > 0) {
-          osmd.Zoom = Math.max(0.6, Math.min(1.2, available / svgHeight));
+          osmd.Zoom = Math.max(0.3, Math.min(1.2, available / svgHeight));
           osmd.render();
         }
         stepsRef.current = cursorSteps(osmd);

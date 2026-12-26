@@ -41,6 +41,20 @@ export const LIBRARY: Piece[] = [
     scoreUrl: score('bwv846.musicxml'),
     harmony: bwv846Harmony as HarmonyFile,
   },
+  {
+    id: 'clair-de-lune',
+    title: 'Clair de lune',
+    composer: 'Claude Debussy',
+    catalog: 'L. 75',
+    key: 'D♭ major',
+    collection: 'Suite bergamasque',
+    measures: 72,
+    level: 'Advanced',
+    description:
+      'A nocturne of floating melody and rich, non-functional harmony in 9/8. A study in voicing, rubato and pedal color.',
+    image: composerImage('debussy.png'),
+    scoreUrl: score('clair-de-lune.musicxml'),
+  },
 ];
 
 export const findPiece = (id: string) => LIBRARY.find((p) => p.id === id);
