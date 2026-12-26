@@ -1,6 +1,10 @@
-# Piano Studio: BWV 846 (V1 "Listen & Read")
+# Arpeggio: piano study
 
-A local, frontend-only study environment for J. S. Bach's Prelude in C major, BWV 846. It shows engraved sheet music, falling notes over a virtual keyboard, and curated harmonic analysis, all driven by one musical transport. There is no backend and no MIDI.
+A local, frontend-only piano study environment. The home page is a library of the pieces available. Each piece opens in a studio with engraved sheet music, falling notes over a virtual keyboard, and (where curated) harmonic analysis, all driven by one musical transport. There is no backend and no MIDI.
+
+The library currently holds one piece: J. S. Bach's Prelude in C major, BWV 846 (V1 "Listen & Read").
+
+To add a piece, put its MusicXML in `public/score/` and add an entry to `LIBRARY` in `src/data/library.ts`. A curated harmony JSON is optional; without one, the piece opens with the harmony views off.
 
 ## Setup
 
@@ -41,6 +45,10 @@ npm run fetch-samples   # downloads the Salamander subset into public/samples/sa
 
 [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, **CC-BY 3.0**. 17 unmodified samples (C2–C6, every minor third) come from the Tone.js audio repository. See `public/samples/salamander/LICENSE.txt`.
 
+### Images
+
+`public/images/composers/bach.png`: portrait of J. S. Bach after Elias Gottlob Haussmann (1746), public domain.
+
 ### Libraries
 
 React, Vite, OpenSheetMusicDisplay 3.0 (BSD-3, includes VexFlow), Tone.js 15.1, Zustand, Vitest.
@@ -54,7 +62,10 @@ src/harmony/   loadHarmony.ts    curated JSON → tick intervals + validation ag
                query.ts, keys.ts lookups; key spelling, diatonic field, degree detection
 src/audio/     engine.ts         the only Tone.js module: sampler, note/metronome Parts, tempo, loop, seek
 src/state/     store.ts          Zustand: study controls and view toggles
-src/ui/        playhead.ts       one rAF loop sampling the audible transport position for all views
+src/data/      library.ts        pieces shown on the home page: score URL, metadata, optional curated harmony
+src/ui/        router.ts         hash routes: #/ (library) and #/piece/<id>
+               LibraryPage.tsx   home page; AppHeader.tsx is the Arpeggio header on every page
+               playhead.ts       one rAF loop sampling the audible transport position for all views
                ScorePanel.tsx    OSMD rendering, cursor sync, measure hit-testing, staff dimming
                RollCanvas.tsx    harmony lanes + falling notes + keyboard on one canvas, one tick→y mapping
                ContextPanel.tsx  local key, harmonic field, chord details

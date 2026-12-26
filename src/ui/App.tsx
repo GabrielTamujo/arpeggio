@@ -1,21 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AudioEngine } from '../audio/engine';
-import harmonyFile from '../data/bwv846.harmony.json';
+import { findPiece, type Piece } from '../data/library';
 import { loadHarmony, validateHarmony } from '../harmony/loadHarmony';
-import type { Harmony, HarmonyFile } from '../harmony/types';
+import type { Harmony } from '../harmony/types';
 import { parseMusicXml } from '../model/parseMusicXml';
 import { TempoMap, measureAtTick, measureRange } from '../model/timeline';
 import type { Score } from '../model/types';
 import { handMask, useStudy } from '../state/store';
+import { AppHeader } from './AppHeader';
 import { ContextPanel } from './ContextPanel';
+import { LibraryPage } from './LibraryPage';
 import { PlayheadClock } from './playhead';
 import { RollCanvas } from './RollCanvas';
+import { LIBRARY_HREF, useRoute } from './router';
 import { ScorePanel } from './ScorePanel';
 import { TransportBar } from './TransportBar';
 
-const SCORE_URL = `${import.meta.env.BASE_URL}score/bwv846.musicxml`;
+const NO_HARMONY: Harmony = { reviewStatus: 'draft', segments: [], regions: [] };
 
 interface Loaded {
+  piece: Piece;
   xml: string;
   score: Score;
   harmony: Harmony;
@@ -23,29 +27,79 @@ interface Loaded {
 }
 
 export function App() {
+  const route = useRoute();
+  if (route.page === 'library') return <LibraryPage />;
+  const piece = findPiece(route.id);
+  if (!piece) {
+    return (
+      <PageShell>
+        <div className="splash">
+          <p>
+            No piece called “{route.id}” in the library. <a href={LIBRARY_HREF}>Back to the library</a>
+          </p>
+        </div>
+      </PageShell>
+    );
+  }
+  return <StudioPage key={piece.id} piece={piece} />;
+}
+
+function PageShell({ piece, children }: { piece?: Piece; children: React.ReactNode }) {
+  return (
+    <div className="page">
+      <AppHeader>
+        <a href={LIBRARY_HREF}>← Library</a>
+        {piece && (
+          <span className="muted">
+            {piece.composer} · {piece.title}, {piece.catalog}
+          </span>
+        )}
+      </AppHeader>
+      {children}
+    </div>
+  );
+}
+
+function StudioPage({ piece }: { piece: Piece }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(SCORE_URL)
+    let cancelled = false;
+    fetch(piece.scoreUrl)
       .then((r) => {
         if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
         return r.text();
       })
       .then((xml) => {
+        if (cancelled) return;
         const score = parseMusicXml(xml);
-        const harmony = loadHarmony(harmonyFile as HarmonyFile, score);
-        const problems = validateHarmony(harmony, score);
+        const harmony = piece.harmony ? loadHarmony(piece.harmony, score) : NO_HARMONY;
+        const problems = piece.harmony ? validateHarmony(harmony, score) : [];
         if (score.warnings.length) console.info('Score features not represented:', score.warnings);
         if (problems.length) console.warn('Harmony annotation problems:', problems);
-        setData({ xml, score, harmony, problems });
+        if (!piece.harmony) useStudy.getState().set({ showHarmony: false });
+        setData({ piece, xml, score, harmony, problems });
       })
-      .catch((e: Error) => setError(e.message));
-  }, []);
+      .catch((e: Error) => !cancelled && setError(e.message));
+    return () => {
+      cancelled = true;
+      // Leave the shared study state clean for the next piece opened.
+      useStudy.getState().set({ playing: false, loop: null, loopAnchor: null, currentMeasure: 0 });
+    };
+  }, [piece]);
 
-  if (error) return <div className="splash error">Could not load the score: {error}</div>;
-  if (!data) return <div className="splash">Loading score…</div>;
-  return <StudioLoader {...data} />;
+  return (
+    <PageShell piece={piece}>
+      {error ? (
+        <div className="splash error">Could not load the score: {error}</div>
+      ) : data ? (
+        <StudioLoader {...data} />
+      ) : (
+        <div className="splash">Loading score…</div>
+      )}
+    </PageShell>
+  );
 }
 
 /** Owns the audio engine and playhead clock for the lifetime of the mounted studio. */
@@ -69,7 +123,7 @@ function StudioLoader(props: Loaded) {
   return pair ? <Studio {...props} {...pair} /> : null;
 }
 
-function Studio({ xml, score, harmony, problems, engine, clock }: Loaded & { engine: AudioEngine; clock: PlayheadClock }) {
+function Studio({ piece, xml, score, harmony, problems, engine, clock }: Loaded & { engine: AudioEngine; clock: PlayheadClock }) {
   const { baseBpm, followScoreTempo, hands, metronome, loop, showRoll, showHarmony, set } = useStudy();
   const [samplesReady, setSamplesReady] = useState(false);
 
@@ -181,7 +235,9 @@ function Studio({ xml, score, harmony, problems, engine, clock }: Loaded & { eng
         </main>
       )}
       <footer className="status">
-        <span>J. S. Bach · Prelude in C major, BWV 846</span>
+        <span>
+          {piece.composer} · {piece.title}, {piece.catalog}
+        </span>
         {!samplesReady && <span>Loading piano samples…</span>}
         {problems.length > 0 && <span className="warn">{problems.length} harmony annotation problem(s), see console</span>}
         <span className="muted">Space play/pause · ←/→ measure · Home restart · Shift-click two measures to loop · Esc clears loop</span>
