@@ -1,0 +1,748 @@
+{
+  "piece": "J. S. Bach, Prelude in C major, BWV 846",
+  "reviewStatus": "draft",
+  "notes": "An author draft, one harmonic segment per measure, based on common textbook readings of the prelude. It is checked automatically against the pitch content of the score but has not been reviewed by a second person.",
+  "regions": [
+    {
+      "start": {
+        "measure": 1
+      },
+      "end": {
+        "measure": 6
+      },
+      "key": "C major",
+      "kind": "established"
+    },
+    {
+      "start": {
+        "measure": 6
+      },
+      "end": {
+        "measure": 12
+      },
+      "key": "G major",
+      "kind": "established",
+      "annotation": "Brief modulation to the dominant, confirmed by the cadence in mm. 10–11. It can also be read as an extended tonicization of V."
+    },
+    {
+      "start": {
+        "measure": 12
+      },
+      "end": {
+        "measure": 36
+      },
+      "key": "C major",
+      "kind": "established"
+    },
+    {
+      "start": {
+        "measure": 12
+      },
+      "end": {
+        "measure": 14
+      },
+      "key": "D minor",
+      "kind": "tonicization",
+      "annotation": "vii°⁴₃/ii → ii⁶"
+    },
+    {
+      "start": {
+        "measure": 20
+      },
+      "end": {
+        "measure": 22
+      },
+      "key": "F major",
+      "kind": "tonicization",
+      "annotation": "V⁷/IV → IV⁷"
+    }
+  ],
+  "segments": [
+    {
+      "start": {
+        "measure": 1
+      },
+      "end": {
+        "measure": 2
+      },
+      "chordSymbol": "C",
+      "romanNumeral": "I",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "tonic",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "start": {
+        "measure": 2
+      },
+      "end": {
+        "measure": 3
+      },
+      "chordSymbol": "Dm7/C",
+      "romanNumeral": "ii⁴₂",
+      "localKey": "C major",
+      "inversion": 3,
+      "function": "predominant",
+      "chordTones": [
+        "D",
+        "F",
+        "A",
+        "C"
+      ],
+      "annotation": "Bass C held as a common tone"
+    },
+    {
+      "start": {
+        "measure": 3
+      },
+      "end": {
+        "measure": 4
+      },
+      "chordSymbol": "G7/B",
+      "romanNumeral": "V⁶₅",
+      "localKey": "C major",
+      "inversion": 1,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "B",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "start": {
+        "measure": 4
+      },
+      "end": {
+        "measure": 5
+      },
+      "chordSymbol": "C",
+      "romanNumeral": "I",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "tonic",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ],
+      "annotation": "Opening tonic prolongation (I–ii⁴₂–V⁶₅–I)"
+    },
+    {
+      "start": {
+        "measure": 5
+      },
+      "end": {
+        "measure": 6
+      },
+      "chordSymbol": "Am/C",
+      "romanNumeral": "vi⁶",
+      "localKey": "C major",
+      "inversion": 1,
+      "function": "tonic",
+      "chordTones": [
+        "A",
+        "C",
+        "E"
+      ],
+      "annotation": "Pivot chord: vi⁶ in C = ii⁶ in G"
+    },
+    {
+      "start": {
+        "measure": 6
+      },
+      "end": {
+        "measure": 7
+      },
+      "chordSymbol": "D7/C",
+      "romanNumeral": "V⁴₂",
+      "localKey": "G major",
+      "inversion": 3,
+      "function": "dominant",
+      "chordTones": [
+        "D",
+        "F#",
+        "A",
+        "C"
+      ],
+      "annotation": "F♯ introduces G major (V⁴₂/V in C)"
+    },
+    {
+      "start": {
+        "measure": 7
+      },
+      "end": {
+        "measure": 8
+      },
+      "chordSymbol": "G/B",
+      "romanNumeral": "I⁶",
+      "localKey": "G major",
+      "inversion": 1,
+      "function": "tonic",
+      "chordTones": [
+        "G",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "start": {
+        "measure": 8
+      },
+      "end": {
+        "measure": 9
+      },
+      "chordSymbol": "Cmaj7/B",
+      "romanNumeral": "IV⁴₂",
+      "localKey": "G major",
+      "inversion": 3,
+      "function": "predominant",
+      "chordTones": [
+        "C",
+        "E",
+        "G",
+        "B"
+      ]
+    },
+    {
+      "start": {
+        "measure": 9
+      },
+      "end": {
+        "measure": 10
+      },
+      "chordSymbol": "Am7",
+      "romanNumeral": "ii⁷",
+      "localKey": "G major",
+      "inversion": 0,
+      "function": "predominant",
+      "chordTones": [
+        "A",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "start": {
+        "measure": 10
+      },
+      "end": {
+        "measure": 11
+      },
+      "chordSymbol": "D7",
+      "romanNumeral": "V⁷",
+      "localKey": "G major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "D",
+        "F#",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "start": {
+        "measure": 11
+      },
+      "end": {
+        "measure": 12
+      },
+      "chordSymbol": "G",
+      "romanNumeral": "I",
+      "localKey": "G major",
+      "inversion": 0,
+      "function": "tonic",
+      "chordTones": [
+        "G",
+        "B",
+        "D"
+      ],
+      "annotation": "Authentic cadence in G (mm. 10–11)"
+    },
+    {
+      "start": {
+        "measure": 12
+      },
+      "end": {
+        "measure": 13
+      },
+      "chordSymbol": "C#°7/G",
+      "romanNumeral": "vii°⁴₃/ii",
+      "localKey": "C major",
+      "inversion": 2,
+      "function": "dominant",
+      "chordTones": [
+        "C#",
+        "E",
+        "G",
+        "Bb"
+      ],
+      "annotation": "Return to C: applied diminished seventh tonicizing ii (D minor)"
+    },
+    {
+      "start": {
+        "measure": 13
+      },
+      "end": {
+        "measure": 14
+      },
+      "chordSymbol": "Dm/F",
+      "romanNumeral": "ii⁶",
+      "localKey": "C major",
+      "inversion": 1,
+      "function": "predominant",
+      "chordTones": [
+        "D",
+        "F",
+        "A"
+      ],
+      "annotation": "Tonicized ii"
+    },
+    {
+      "start": {
+        "measure": 14
+      },
+      "end": {
+        "measure": 15
+      },
+      "chordSymbol": "B°7/F",
+      "romanNumeral": "vii°⁴₃",
+      "localKey": "C major",
+      "inversion": 2,
+      "function": "dominant",
+      "chordTones": [
+        "B",
+        "D",
+        "F",
+        "Ab"
+      ],
+      "annotation": "Fully diminished seventh with A♭ borrowed from C minor"
+    },
+    {
+      "start": {
+        "measure": 15
+      },
+      "end": {
+        "measure": 16
+      },
+      "chordSymbol": "C/E",
+      "romanNumeral": "I⁶",
+      "localKey": "C major",
+      "inversion": 1,
+      "function": "tonic",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "start": {
+        "measure": 16
+      },
+      "end": {
+        "measure": 17
+      },
+      "chordSymbol": "Fmaj7/E",
+      "romanNumeral": "IV⁴₂",
+      "localKey": "C major",
+      "inversion": 3,
+      "function": "predominant",
+      "chordTones": [
+        "F",
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "start": {
+        "measure": 17
+      },
+      "end": {
+        "measure": 18
+      },
+      "chordSymbol": "Dm7",
+      "romanNumeral": "ii⁷",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "predominant",
+      "chordTones": [
+        "D",
+        "F",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "start": {
+        "measure": 18
+      },
+      "end": {
+        "measure": 19
+      },
+      "chordSymbol": "G7",
+      "romanNumeral": "V⁷",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "B",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "start": {
+        "measure": 19
+      },
+      "end": {
+        "measure": 20
+      },
+      "chordSymbol": "C",
+      "romanNumeral": "I",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "tonic",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ],
+      "annotation": "Authentic cadence in C (mm. 18–19)"
+    },
+    {
+      "start": {
+        "measure": 20
+      },
+      "end": {
+        "measure": 21
+      },
+      "chordSymbol": "C7",
+      "romanNumeral": "V⁷/IV",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "C",
+        "E",
+        "G",
+        "Bb"
+      ],
+      "annotation": "Secondary dominant of IV"
+    },
+    {
+      "start": {
+        "measure": 21
+      },
+      "end": {
+        "measure": 22
+      },
+      "chordSymbol": "Fmaj7",
+      "romanNumeral": "IV⁷",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "predominant",
+      "chordTones": [
+        "F",
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "start": {
+        "measure": 22
+      },
+      "end": {
+        "measure": 23
+      },
+      "chordSymbol": "F#°7",
+      "romanNumeral": "vii°⁷/V",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "F#",
+        "A",
+        "C",
+        "Eb"
+      ],
+      "annotation": "Applied diminished seventh to V"
+    },
+    {
+      "start": {
+        "measure": 23
+      },
+      "end": {
+        "measure": 24
+      },
+      "chordSymbol": "B°7/Ab",
+      "romanNumeral": "vii°⁴₂",
+      "localKey": "C major",
+      "inversion": 3,
+      "function": "dominant",
+      "chordTones": [
+        "B",
+        "D",
+        "F",
+        "Ab"
+      ],
+      "nonChordTones": [
+        "C"
+      ],
+      "annotation": "C is held from the previous bar as a non-chord tone; the reading of this sonority is ambiguous"
+    },
+    {
+      "start": {
+        "measure": 24
+      },
+      "end": {
+        "measure": 25
+      },
+      "chordSymbol": "G7",
+      "romanNumeral": "V⁷",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "B",
+        "D",
+        "F"
+      ],
+      "annotation": "Dominant pedal on G begins (mm. 24–31)"
+    },
+    {
+      "start": {
+        "measure": 25
+      },
+      "end": {
+        "measure": 26
+      },
+      "chordSymbol": "C/G",
+      "romanNumeral": "I⁶₄",
+      "localKey": "C major",
+      "inversion": 2,
+      "function": "dominant",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ],
+      "annotation": "Cadential six-four over the dominant pedal"
+    },
+    {
+      "start": {
+        "measure": 26
+      },
+      "end": {
+        "measure": 27
+      },
+      "chordSymbol": "G7sus4",
+      "romanNumeral": "V⁷sus4",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "C",
+        "D",
+        "F"
+      ],
+      "annotation": "Suspended fourth over the dominant pedal. This measure is missing from the source encoding and was restored (see README)"
+    },
+    {
+      "start": {
+        "measure": 27
+      },
+      "end": {
+        "measure": 28
+      },
+      "chordSymbol": "G7",
+      "romanNumeral": "V⁷",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "B",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "start": {
+        "measure": 28
+      },
+      "end": {
+        "measure": 29
+      },
+      "chordSymbol": "F#°7/G",
+      "romanNumeral": "vii°⁷/V",
+      "localKey": "C major",
+      "function": "dominant",
+      "chordTones": [
+        "F#",
+        "A",
+        "C",
+        "Eb"
+      ],
+      "nonChordTones": [
+        "G"
+      ],
+      "annotation": "Applied diminished seventh over the dominant pedal"
+    },
+    {
+      "start": {
+        "measure": 29
+      },
+      "end": {
+        "measure": 30
+      },
+      "chordSymbol": "C/G",
+      "romanNumeral": "I⁶₄",
+      "localKey": "C major",
+      "inversion": 2,
+      "function": "dominant",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ],
+      "annotation": "Cadential six-four over the dominant pedal"
+    },
+    {
+      "start": {
+        "measure": 30
+      },
+      "end": {
+        "measure": 31
+      },
+      "chordSymbol": "G7sus4",
+      "romanNumeral": "V⁷sus4",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "start": {
+        "measure": 31
+      },
+      "end": {
+        "measure": 32
+      },
+      "chordSymbol": "G7",
+      "romanNumeral": "V⁷",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "B",
+        "D",
+        "F"
+      ],
+      "annotation": "End of the dominant pedal"
+    },
+    {
+      "start": {
+        "measure": 32
+      },
+      "end": {
+        "measure": 33
+      },
+      "chordSymbol": "C7",
+      "romanNumeral": "V⁷/IV",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "dominant",
+      "chordTones": [
+        "C",
+        "E",
+        "G",
+        "Bb"
+      ],
+      "annotation": "Tonic pedal on C begins (mm. 32–35); secondary dominant of IV"
+    },
+    {
+      "start": {
+        "measure": 33
+      },
+      "end": {
+        "measure": 34
+      },
+      "chordSymbol": "F/C",
+      "romanNumeral": "IV⁶₄",
+      "localKey": "C major",
+      "inversion": 2,
+      "function": "predominant",
+      "chordTones": [
+        "F",
+        "A",
+        "C"
+      ],
+      "annotation": "Over the tonic pedal; D in the descending figure of beats 3–4 is a non-chord tone",
+      "nonChordTones": [
+        "D"
+      ]
+    },
+    {
+      "start": {
+        "measure": 34
+      },
+      "end": {
+        "measure": 35
+      },
+      "chordSymbol": "G7/C",
+      "romanNumeral": "V⁷",
+      "localKey": "C major",
+      "function": "dominant",
+      "chordTones": [
+        "G",
+        "B",
+        "D",
+        "F"
+      ],
+      "nonChordTones": [
+        "C",
+        "E"
+      ],
+      "annotation": "Dominant seventh over the tonic pedal; E is a passing tone"
+    },
+    {
+      "start": {
+        "measure": 35
+      },
+      "end": {
+        "measure": 36
+      },
+      "chordSymbol": "C",
+      "romanNumeral": "I",
+      "localKey": "C major",
+      "inversion": 0,
+      "function": "tonic",
+      "chordTones": [
+        "C",
+        "E",
+        "G"
+      ],
+      "annotation": "Final tonic"
+    }
+  ]
+}
